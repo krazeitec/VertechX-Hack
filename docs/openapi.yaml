@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: ZeroLeak (GHOST PAPER) API
+  version: 1.0.0
+  description: Examination security, adaptive generation, multi-authority release, offline distribution, and leak intelligence API.
+servers:
+  - url: http://localhost:4000/api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Service and database health check
+      responses:
+        '200':
+          description: Healthy
+  /login:
+    post:
+      summary: Authenticate user and issue HS256 JWT
+      responses:
+        '200': { description: Authenticated }
+        '401': { description: Invalid credentials }
+  /me:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Current authenticated user profile
+      responses:
+        '200': { description: Profile }
+  /logout:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Revoke user session counter
+      responses:
+        '200': { description: Signed out }
+  /overview:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Admin summary counts
+      responses:
+        '200': { description: Counts }
+  /questions:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Search/list questions (setter scoped to own ID)
+      responses:
+        '200': { description: Question list }
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Submit or edit a question (setter)
+      responses:
+        '200': { description: Pending review }
+  /approve:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Approve pending question (admin)
+      responses:
+        '200': { description: Approved }
+  /generate:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Generate 500 unique balanced papers atomically (admin)
+      responses:
+        '200': { description: Generated 500 papers }
+        '409': { description: Already generated or integrity failure }
+        '422': { description: Infeasible constraints }
+  /generation:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get examination generation metadata and spread
+      responses:
+        '200': { description: Generation metadata }
+  /preview:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Preview assigned paper without answer keys (admin)
+      responses:
+        '200': { description: Paper snapshot }
+  /release:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Release schedule and trustee vote counts
+      responses:
+        '200': { description: Release status }
+  /vote:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Cast trustee approve/reject vote
+      responses:
+        '200': { description: Vote recorded }
+        '409': { description: Duplicate vote }
+  /assignment:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Centre assignment metadata
+      responses:
+        '200': { description: Assignment metadata }
+  /bundle:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Download AES-256-GCM encrypted offline bundle + Ed25519 SPKI key
+      responses:
+        '200': { description: Encrypted bundle }
+  /retrieve:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Retrieve online paper or 146-byte Ed25519 offline token after release gate
+      responses:
+        '200': { description: Online paper or offline token }
+        '403': { description: Gate closed or invalid credential }
+  /investigate:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Analyze 20-90 leaked question lines
+      responses:
+        '200': { description: Investigation report }
+  /reports:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List investigator reports
+      responses:
+        '200': { description: Reports }
+  /audit:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Latest 200 HMAC-chained audit events (admin)
+      responses:
+        '200': { description: Audit log }
+  /audit/verify:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Verify all paper snapshots, assignment MACs, and audit HMAC chain (admin)
+      responses:
+        '200': { description: Verification report }

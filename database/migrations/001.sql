@@ -1,0 +1,17 @@
+create schema if not exists zeroleak;
+set search_path=zeroleak;
+create table users(id serial primary key,name text unique not null,role text not null check(role in ('admin','setter','trustee','centre','investigator')),password text not null,session int not null default 0);
+create table topics(id int primary key,name text unique not null);
+create table centres(id int primary key,user_id int unique not null references users,mode text not null check(mode in ('online','offline')),credential text not null);
+create table questions(id serial primary key,text text not null,topic int not null references topics,setter int not null references users,difficulty real not null check(difficulty between -3 and 3),options jsonb not null,answer int not null,hash text not null,normalized text unique not null,status text not null check(status in ('pending','approved')),created timestamptz default now(),modified timestamptz default now(),check(jsonb_typeof(options)='array' and jsonb_array_length(options)>=2 and answer>=0 and answer<jsonb_array_length(options)));
+create index on questions(setter,status);
+create table versions(id bigint generated always as identity primary key,question int references questions,body jsonb not null,at timestamptz default now());
+create table examinations(id int primary key check(id=1),release_time timestamptz not null,spread jsonb not null,seed_ref text not null);
+create table papers(id int primary key,exam int not null references examinations,centre int unique not null references centres,hash text not null,assignment_mac text not null,snapshot text not null);
+create table paper_questions(paper int references papers,question int references questions,position int not null,primary key(paper,question),unique(paper,position));
+create index on paper_questions(question);
+create table votes(exam int references examinations,trustee int references users,decision text check(decision in ('approve','reject')) not null,at timestamptz default now(),primary key(exam,trustee));
+create table reports(id serial primary key,author int not null references users,result jsonb not null,at timestamptz default now());
+create table audit(id bigserial primary key,actor int references users,event text not null,detail text not null,at timestamptz default now(),previous text not null,hash text not null);
+do $$ declare t record; begin for t in select tablename from pg_tables where schemaname='zeroleak' loop execute format('alter table zeroleak.%I enable row level security',t.tablename);end loop;end $$;
+revoke all on schema zeroleak from public;

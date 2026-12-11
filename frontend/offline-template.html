@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZeroLeak | Offline centre</title><style>body{max-width:760px;margin:8vh auto;padding:24px;background:#eff4f5;color:#173345;font:17px/1.6 system-ui}main{background:white;padding:32px;border-radius:12px}input,button{font:inherit;padding:10px;margin:8px 0}input{width:95%}button{background:#145e59;color:white;border:0;border-radius:6px}li{margin:16px 0}</style><main><strong>ZeroLeak</strong><h1>Offline examination portal</h1><p id="centre"></p><label>Signed release token<input id="token" autocomplete="off"></label><button id="open">Verify and open paper</button><button id="print" hidden onclick="window.print()">Print paper</button><p role="status" id="message"></p><ol id="paper"></ol></main><script type="application/json" id="package">__PACKAGE__</script><script>
+const {bundle:b,publicKey}=JSON.parse(document.querySelector('#package').textContent);
+document.querySelector('#centre').textContent='Assigned centre '+b.centre+' · Paper '+b.id;
+const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+document.querySelector('#open').onclick=async()=>{const list=document.querySelector('#paper'),msg=document.querySelector('#message');list.replaceChildren();try{
+const raw=bytes(document.querySelector('#token').value.trim()),v=new DataView(raw.buffer),time=Math.floor(Date.now()/1000);
+const verify=await crypto.subtle.importKey('spki',bytes(publicKey),'Ed25519',false,['verify']);
+if(raw.length!==109||!await crypto.subtle.verify('Ed25519',verify,raw.slice(45),raw.slice(0,45))||raw[0]!==1||v.getUint16(1)!==b.centre||v.getUint16(3)!==b.id||time<v.getUint32(5)||time>=v.getUint32(9))throw Error();
+const key=await crypto.subtle.importKey('raw',raw.slice(13,45),'AES-GCM',false,['decrypt']),ct=bytes(b.data),data=new Uint8Array(ct.length+16);data.set(ct);data.set(bytes(b.tag),ct.length);
+const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(b.iv)},key,data);
+const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',plain)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==b.hash)throw Error();
+for(const q of JSON.parse(new TextDecoder().decode(plain))){const li=document.createElement('li');li.textContent=q.text;const choices=document.createElement('div');choices.textContent=q.options.join('   /   ');li.append(choices);list.append(li)}const pr=document.querySelector('#print');if(pr)pr.hidden=false;msg.textContent='Signature and paper integrity verified.'}catch{msg.textContent='Unable to unlock. Check token, centre package, browser support and workstation time.'}}
+</script></html>

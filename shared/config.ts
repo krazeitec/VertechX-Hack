@@ -1,0 +1,1 @@
+export const C={centres:500,online:400,offline:100,questions:3000,topics:10,setters:40,perSetter:75,length:90,perTopic:9,marks:1,cap:6,trustees:5,quorum:3,tokenBytes:200,meanSpread:.15,scoreSpread:.5,abilities:[-1,0,1]} as const

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroLeak — Intelligent Examination Security</title>
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">Z</span><span>ZeroLeak</span></a>
+    <nav>
+      <a href="#modules">Modules</a>
+      <a class="btn" data-entry href="./workspace.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="tag">GHOST PAPER &middot; PREVENT &middot; CONTAIN &middot; TRACE</p>
+      <h1>Examination security,<br>engineered end-to-end.</h1>
+      <p class="sub">
+        500 unique difficulty-balanced papers, 3-of-5 trustee quorum, 146-byte offline box unlock, tab-locked online exams with invigilator recovery, and live result tracking.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" data-entry href="./workspace.html">Open Workspace &rarr;</a>
+        <a class="btn ghost" href="#modules">Explore 8 Modules</a>
+      </div>
+      <div class="stats">
+        <div><strong>3,000</strong><span>Questions (40 &times; 75)</span></div>
+        <div><strong>500</strong><span>Unique Papers (&lt; 0.15 diff)</span></div>
+        <div><strong>400 / 100</strong><span>Online / Offline Centres</span></div>
+        <div><strong>146 B</strong><span>Offline Unlock Code</span></div>
+      </div>
+    </section>
+
+    <section id="modules" class="modules">
+      <div class="sec-head">
+        <p class="tag">PLATFORM ARCHITECTURE</p>
+        <h2>Eight integrated operational workspaces</h2>
+      </div>
+      <div class="grid">
+        <article><span>01</span><h3>Home Showcase</h3><p>Unified overview of the complete examination security lifecycle and live system scale.</p></article>
+        <article><span>02</span><h3>Admin Console</h3><p>Generate 500 unique papers (9/topic, &le;6/setter, &lt;0.15 spread) and set online/offline release time.</p></article>
+        <article><span>03</span><h3>Setter Bank</h3><p>40 unique setters upload 75 MCQs each across a 10-topic dropdown with personal bank view.</p></article>
+        <article><span>04</span><h3>Online Exam Centre</h3><p>400 centres track 3/5 trustee approvals, live countdown, and tab-switch locked MCQ exams.</p></article>
+        <article><span>05</span><h3>Trustee Gate</h3><p>5 independent trustees with unique credentials; 3 mandatory approvals unlock paper release.</p></article>
+        <article><span>06</span><h3>Offline Exam Centre</h3><p>100 centres unlock pre-staged boxes using a &le;200-byte SMS-ready code with box status.</p></article>
+        <article><span>07</span><h3>Online Invigilator</h3><p>400 invigilators can grant 1 final chance on accidental tab switch before auto-submission.</p></article>
+        <article><span>08</span><h3>Result Ledger</h3><p>Every submitted and auto-submitted examination paper with score and violation telemetry.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>ZeroLeak &middot; GHOST PAPER</span>
+    <span>Prevent. Contain. Trace.</span>
+  </footer>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('[data-entry]').forEach(a => a.href = 'http://localhost:5173/workspace.html');
+    }
+  </script>
+</body>
+</html>
