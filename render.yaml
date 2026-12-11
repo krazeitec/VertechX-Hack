@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: zeroleak-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JWT_KEY
+        sync: false
+      - key: AUDIT_KEY
+        sync: false
+      - key: GEN_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: CENTRE_SECRET
+        sync: false
+      - key: SIGN_KEY
+        sync: false
+      - key: VERIFY_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

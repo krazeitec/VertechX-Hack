@@ -5,6 +5,7 @@
   "scripts": {
     "frontend": "vite frontend --host 127.0.0.1",
     "backend": "tsx --env-file=.env backend/src/server.ts",
+    "start": "tsx backend/src/server.ts",
     "setup": "tsx --env-file=.env database/setup.ts",
     "test": "tsx --test backend/tests/*.test.ts",
     "build": "tsc --noEmit && vite build frontend",
@@ -20,6 +21,7 @@
     "pg": "^8.13.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -30,7 +32,6 @@
     "@types/pg": "^8.11.10",
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }
