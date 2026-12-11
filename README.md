@@ -60,6 +60,9 @@ Generate a centre's separate release credential on the development operator mach
 6. As investigator, paste or upload 20–90 question texts, one per line. Combine texts from multiple admin previews, change some words and add decoys. Inspect per-line evidence, candidate paper IDs, setter IDs, alternative matches and the candidate source coverage. Save the report.
 7. Return to Activity as admin to inspect the recorded operations.
 
+## Three-Member Physical Authorization
+Before releasing the question paper, three authorised members must independently verify and approve the release. The paper is released only after all three provide their approval, ensuring shared responsibility and preventing unauthorised access or early disclosure.
+
 ## Verification
 ```powershell
 npm.cmd run build
